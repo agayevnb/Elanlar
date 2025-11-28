@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Elanlar.az</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --yellow: #ffd54a;
+            --yellow-dark: #ffb300;
+            --purple-light: #e1bee7;
+            --purple: #ba68c8;
+            --bg: #f7f7fb;
+            --text: #222;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, var(--yellow), var(--purple-light));
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            color: #4a148c;
+        }
+
+        .logo span {
+            color: #ff6f00;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #4a148c;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.6);
+        }
+
+        .btn-primary {
+            background: var(--yellow-dark);
+            color: #4a148c;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* SEARCH BAR */
+        .search-box {
+            background: white;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-box label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #777;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .search-box input,
+        .search-box select {
+            width: 100%;
+            padding: 7px 9px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search-box input:focus,
+        .search-box select:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 2px rgba(186,104,200,0.2);
+        }
+
+        .search-btn {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(90deg, var(--yellow-dark), var(--purple));
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* CATEGORIES */
+        .section-header {
+            margin-top: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 999px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+        }
+
+        .chip.active {
+            background: var(--purple);
+            border-color: var(--purple);
+            color: white;
+        }
+
+        /* LISTINGS GRID */
+        .grid {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-img {
+            background: linear-gradient(135deg, var(--yellow), var(--purple-light));
+            height: 130px;
+            position: relative;
+        }
+
+        .card-img span {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+
+        .card-body {
+            padding: 10px 10px 12px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-price {
+            font-weight: 700;
+            color: #2e7d32;
+            margin-bottom: 4px;
+        }
+
+        .card-meta {
+            font-size: 12px;
+            color: #777;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 30px;
+            padding: 16px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Elanlar<span>.az</span></div>
+
+    <nav>
+        <a href="#">Ana səhifə</a>
+        <a href="#">Kateqoriyalar</a>
+        <a href="#">Mağazalar</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="btn btn-ghost">Daxil ol</button>
+        <button class="btn btn-primary">+ Elan yerləşdir</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- SEARCH -->
+    <div class="search-box">
+        <div>
+            <label>Açar söz</label>
+            <input type="text" id="searchInput" placeholder="Məs: iPhone 13, kiraye ev...">
+        </div>
+        <div>
+            <label>Şəhər</label>
+            <select>
+                <option>Bakı</option>
+                <option>Gəncə</option>
+                <option>Sumqayıt</option>
+                <option>Digər...</option>
+            </select>
+        </div>
+        <div>
+            <label>Kateqoriya</label>
+            <select>
+                <option>Hamısı</option>
+                <option>Avto</option>
+                <option>Daşınmaz əmlak</option>
+                <option>Elektronika</option>
+            </select>
+        </div>
+        <button class="search-btn">Axtar</button>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="section-header">
+        <div class="section-title">Son elanlar</div>
+        <div class="categories">
+            <button class="chip active">Hamısı</button>
+            <button class="chip">Avto</button>
+            <button class="chip">Əmlak</button>
+            <button class="chip">Telefonlar</button>
+            <button class="chip">Kompüterlər</button>
+        </div>
+    </div>
+
+    <!-- LISTINGS -->
+    <div class="grid">
+        <article class="card">
+            <div class="card-img">
+                <span>Avtomobil</span>
+            </div>
+            <div class="card-body">
+                <div class="card-title">Mercedes C200, 2015</div>
+                <div class="card-price">32 500 AZN</div>
+                <div class="card-meta">
+                    <span>Bakı</span>
+                    <span>Bu gün</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-img">
+                <span>Telefon</span>
+            </div>
+            <div class="card-body">
+                <div class="card-title">iPhone 13 Pro, 256GB</div>
+                <div class="card-price">1 850 AZN</div>
+                <div class="card-meta">
+                    <span>Sumqayıt</span>
+                    <span>Dünən</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-img">
+                <span>Kirayə ev</span>
+            </div>
+            <div class="card-body">
+                <div class="card-title">2 otaqlı mənzil, Nərimanov</div>
+                <div class="card-price">550 AZN / ay</div>
+                <div class="card-meta">
+                    <span>Bakı</span>
+                    <span>3 gün əvvəl</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-img">
+                <span>Noutbuk</span>
+            </div>
+            <div class="card-body">
+                <div class="card-title">Gaming laptop, RTX 3060</div>
+                <div class="card-price">2 100 AZN</div>
+                <div class="card-meta">
+                    <span>Gəncə</span>
+                    <span>Bu həftə</span>
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
+
+<footer>
+    © 2025 Elanlar.az — Sənin sarı & bənövşəyi elanlar dünyan 🙂
+</footer>
+
+</body>
+</html>
